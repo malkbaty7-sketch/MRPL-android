@@ -249,6 +249,13 @@ class MPVActivity : AppCompatActivity(), MPVLib.EventObserver, TouchGesturesObse
     private var playbackHasStarted = false
     private var onloadCommands = mutableListOf<Array<String>>()
 
+    /** user/other app provided a start position through the intent */
+    private var hasExplicitStartPosition = false
+    /** resume position that still has to be applied once the file is loaded */
+    private var pendingAutoResumeMs: Long? = null
+    /** file the pending resume belongs to, to avoid seeking in a different file */
+    private var autoResumeForUri: String? = null
+
     // Activity lifetime
 
     // Android 13+ notification permission for background playback
@@ -315,6 +322,7 @@ class MPVActivity : AppCompatActivity(), MPVLib.EventObserver, TouchGesturesObse
 
         player.addObserver(this)
         player.initialize(filesDir.path, cacheDir.path)
+        applyAutoResume(filepath)
         player.playFile(filepath)
 
         mediaSession = initMediaSession()
@@ -477,6 +485,8 @@ class MPVActivity : AppCompatActivity(), MPVLib.EventObserver, TouchGesturesObse
             MPVLib.command(arrayOf("stop"))
         } else if (!shouldBackground) {
             player.paused = true
+            // remember the position so the user can continue later
+            recordHistory()
             // clear any old thumbnails
             BackgroundPlaybackService.thumbnail = null
             updateMediaSession()
@@ -580,6 +590,7 @@ class MPVActivity : AppCompatActivity(), MPVLib.EventObserver, TouchGesturesObse
     }
 
     private fun savePosition() {
+        recordHistory()
         if (!shouldSavePosition)
             return
         if (MPVLib.getPropertyBoolean("eof-reached") ?: true) {
@@ -587,6 +598,59 @@ class MPVActivity : AppCompatActivity(), MPVLib.EventObserver, TouchGesturesObse
             return
         }
         MPVLib.command(arrayOf("write-watch-later-config"))
+    }
+
+    /**
+     * Stores the current playback position in the local history so the user can
+     * continue watching later. Cheap enough to be called when pausing as well.
+     */
+    private fun recordHistory() {
+        val uri = MPVLib.getPropertyString("path")
+        if (uri.isNullOrEmpty() || uri.startsWith("memory://"))
+            return
+        val positionMs = (MPVLib.getPropertyDouble("time-pos/full") ?: -1.0)
+            .takeIf { it > 0 }?.times(1000)?.toLong() ?: psc.position.takeIf { it > 0 } ?: return
+        val durationMs = (MPVLib.getPropertyDouble("duration/full") ?: 0.0)
+            .times(1000)?.toLong()?.takeIf { it > 0 } ?: psc.duration
+        val title = MPVLib.getPropertyString("media-title")
+        PlaybackHistory.record(applicationContext, uri, title, positionMs, durationMs)
+    }
+
+    /**
+     * If the file being loaded has a stored position, jump there automatically.
+     * Only applies to the first file, mirroring how the "position" intent extra works.
+     */
+    private fun applyAutoResume(filepath: String) {
+        if (hasExplicitStartPosition || !PlaybackHistory.isResumeEnabled(this))
+            return
+        if (filepath.startsWith("memory://"))
+            return
+        // the store also matches on the file name, since the path libmpv reports can differ
+        // slightly from the path we were started with
+        val resumeMs = PlaybackHistory.getResumePosition(this, filepath) ?: return
+        Log.v(TAG, "Auto-resuming $filepath at ${resumeMs}ms")
+        pendingAutoResumeMs = resumeMs
+        autoResumeForUri = filepath
+        // the file is not loaded yet, so defer the toast until the resume is applied
+    }
+
+    /** Called when the first file is loaded: perform the deferred automatic resume. */
+    private fun commitAutoResume() {
+        val resumeMs = pendingAutoResumeMs
+        pendingAutoResumeMs = null
+        if (resumeMs == null || resumeMs <= 0L)
+            return
+        val current = MPVLib.getPropertyString("path")
+        if (autoResumeForUri != null && current != autoResumeForUri) {
+            Log.w(TAG, "File changed before resume ($current), skipping")
+            return
+        }
+        Log.v(TAG, "Applying resume position: ${resumeMs}ms")
+        // seek in seconds; works for local files and streams where duration is unknown
+        MPVLib.command(arrayOf("seek", "${resumeMs / 1000f}", "absolute", "exact"))
+        autoResumeForUri = null
+        showToast(getString(R.string.history_resuming,
+            Utils.prettyTime((resumeMs / 1000).toInt())))
     }
 
     /**
@@ -1179,8 +1243,10 @@ class MPVActivity : AppCompatActivity(), MPVLib.EventObserver, TouchGesturesObse
             }
         }
         extras.getInt("position", 0).let {
-            if (it > 0)
+            if (it > 0) {
+                hasExplicitStartPosition = true
                 pushOption("start", "${it / 1000f}")
+            }
         }
         extras.getString("title", "").let {
             if (!it.isNullOrEmpty())
@@ -2034,6 +2100,9 @@ class MPVActivity : AppCompatActivity(), MPVLib.EventObserver, TouchGesturesObse
             if (this.statsLuaMode > 0 && !playbackHasStarted) {
                 MPVLib.command(arrayOf("script-binding", "stats/display-page-${this.statsLuaMode}-toggle"))
             }
+
+            // the file is being loaded now: jump to the stored position, if any
+            commitAutoResume()
 
             playbackHasStarted = true
         }
