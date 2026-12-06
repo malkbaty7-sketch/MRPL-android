@@ -204,6 +204,24 @@
     <string name="pref_edit_input_conf">Edit input.conf</string>
     <string name="pref_edit_input_conf_message">You can edit input.conf here, this is mainly useful for TV remotes and keyboards.\n\nImportant: MRPL has some hardcoded keys which can\'t be redefined here, e.g. \'j\' to cycle subtitles.</string>
 
+    <!-- Playback history / resume -->
+    <string name="history_title">Playback history</string>
+    <string name="history_empty">Nothing here yet. Files you play will show up in this list.</string>
+    <string name="history_continue_watching">Continue watching</string>
+    <string name="history_continue_from">%1$s / %2$s · %3$d%%</string>
+    <string name="history_percent">%d%% watched</string>
+    <string name="history_finished">Watched</string>
+    <string name="history_remove_entry">Remove from history</string>
+    <string name="history_clear_all">Clear all</string>
+    <string name="history_resuming">Resuming at %s</string>
+    <string name="pref_history_title">Playback history</string>
+    <string name="pref_history_summary">Keep a local list of the files you played and where you stopped.</string>
+    <string name="pref_resume_playback_title">Resume automatically</string>
+    <string name="pref_resume_playback_summary">Continue a file from the position where you left it.</string>
+    <string name="pref_history_clear_title">Clear playback history</string>
+    <string name="pref_history_clear_summary">Remove all recorded files and positions. This cannot be undone.</string>
+    <string name="pref_history_cleared">Playback history cleared</string>
+
     <!-- Strings used in Settings dialog preferences -->
     <string name="scaler_filter">Filter function</string>
     <string name="scaler_param1">Param 1</string>

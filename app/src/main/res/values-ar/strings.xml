@@ -206,6 +206,24 @@
     <string name="pref_edit_input_conf">تحرير input.conf</string>
     <string name="pref_edit_input_conf_message">يمكنك تعديل input.conf من هنا، وهو مفيد أساسًا لريموت التلفاز ولوحة المفاتيح.\n\nمهم: لدى MRPL بعض المفاتيح المضمّنة التي لا يمكن إعادة تعريفها هنا، مثل \'j\' للتنقّل بين الترجمات.</string>
 
+    <!-- Playback history / resume -->
+    <string name="history_title">سجل المشاهدة</string>
+    <string name="history_empty">لا يوجد شيء بعد. ستظهر هنا الملفات التي تشغّلها.</string>
+    <string name="history_continue_watching">تابع المشاهدة</string>
+    <string name="history_continue_from">%1$s / %2$s · %3$d%%</string>
+    <string name="history_percent">تمت مشاهدة %d%%</string>
+    <string name="history_finished">تمّت المشاهدة</string>
+    <string name="history_remove_entry">حذف من السجل</string>
+    <string name="history_clear_all">مسح الكل</string>
+    <string name="history_resuming">المتابعة من %s</string>
+    <string name="pref_history_title">سجل المشاهدة</string>
+    <string name="pref_history_summary">الاحتفاظ بقائمة محليّة بالملفات التي شغّلتها وموضع التوقف.</string>
+    <string name="pref_resume_playback_title">المتابعة تلقائيًا</string>
+    <string name="pref_resume_playback_summary">استئناف الملف من الموضع الذي توقفت عنده.</string>
+    <string name="pref_history_clear_title">مسح سجل المشاهدة</string>
+    <string name="pref_history_clear_summary">حذف كل الملفات والمواضع المسجّلة. لا يمكن التراجع عن هذا الإجراء.</string>
+    <string name="pref_history_cleared">تم مسح سجل المشاهدة</string>
+
     <!-- Strings used in Settings dialog preferences -->
     <string name="scaler_filter">دالة الترشيح</string>
     <string name="scaler_param1">المعامل 1</string>

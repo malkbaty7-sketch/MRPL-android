@@ -9,6 +9,7 @@ import android.content.Intent
 import android.content.res.Configuration
 import android.net.Uri
 import android.os.Bundle
+import android.view.ContextThemeWrapper
 import androidx.preference.PreferenceManager
 import android.util.Log
 import android.view.View
@@ -24,6 +25,7 @@ class MainScreenFragment : Fragment(R.layout.fragment_main_screen) {
     private lateinit var documentTreeOpener: ActivityResultLauncher<Uri?>
     private lateinit var filePickerLauncher: ActivityResultLauncher<Intent>
     private lateinit var playerLauncher: ActivityResultLauncher<Intent>
+    private lateinit var historyOpener: ActivityResultLauncher<Intent>
 
     private var firstRun = false
     private var returningFromPlayer = false
@@ -75,6 +77,19 @@ class MainScreenFragment : Fragment(R.layout.fragment_main_screen) {
             returningFromPlayer = true
             Log.v(TAG, "returned from player ($it)")
         }
+        // result of an attempt to grant persisted access to a history entry
+        historyOpener = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
+            val uri = it.data?.data
+            if (it.resultCode == Activity.RESULT_OK && uri != null) {
+                try {
+                    requireContext().contentResolver.takePersistableUriPermission(
+                        uri, Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                } catch (e: SecurityException) {
+                    Log.w(TAG, "Could not persist access to $uri", e)
+                }
+                playFile(uri.toString(), null)
+            }
+        }
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
@@ -115,6 +130,20 @@ class MainScreenFragment : Fragment(R.layout.fragment_main_screen) {
             saveChoice("") // will reset
             startActivity(Intent(context, PreferenceActivity::class.java))
         }
+        binding.historyBtn.setOnClickListener {
+            saveChoice("") // history is not a remembered choice
+            showHistoryDialog()
+        }
+        binding.resumeContainer.resumeCard.setOnClickListener {
+            playHistoryEntry(currentResumable ?: return@setOnClickListener, false)
+        }
+        binding.resumeContainer.resumePlayBtn.setOnClickListener {
+            playHistoryEntry(currentResumable ?: return@setOnClickListener, false)
+        }
+        binding.resumeContainer.resumeCard.setOnLongClickListener {
+            currentResumable?.let { playHistoryEntry(it, true) }
+            true
+        }
 
         if (BuildConfig.DEBUG) {
             binding.settingsBtn.setOnLongClickListener { showDebugMenu(); true }
@@ -147,6 +176,7 @@ class MainScreenFragment : Fragment(R.layout.fragment_main_screen) {
 
     override fun onResume() {
         super.onResume()
+        refreshResumeCard()
         if (firstRun) {
             restoreChoice()
         } else if (returningFromPlayer) {
@@ -154,6 +184,94 @@ class MainScreenFragment : Fragment(R.layout.fragment_main_screen) {
         }
         firstRun = false
         returningFromPlayer = false
+    }
+
+    // Playback history / resume
+
+    private var currentResumable: PlaybackHistory.Entry? = null
+
+    /** Updates the "continue watching" card at the top of the main screen. */
+    private fun refreshResumeCard() {
+        val context = context ?: return
+        if (!PlaybackHistory.isEnabled(context)) {
+            currentResumable = null
+            binding.resumeContainer.root.isVisible = false
+            binding.historyBtn.isVisible = false
+            return
+        }
+        binding.historyBtn.isVisible = PlaybackHistory.load(context).isNotEmpty()
+
+        val entry = PlaybackHistory.mostRecentResumable(context)
+        currentResumable = entry
+        val card = binding.resumeContainer
+        if (entry == null) {
+            card.root.isVisible = false
+            return
+        }
+        card.root.isVisible = true
+        card.resumeTitle.text = entry.displayTitle()
+        card.resumeProgressBar.progress = entry.progressPercent
+        card.resumeProgress.text = getString(
+            R.string.history_continue_from,
+            Utils.prettyTime((entry.resumePositionMs / 1000).toInt()),
+            Utils.prettyTime((entry.durationMs / 1000).toInt()),
+            entry.progressPercent
+        )
+    }
+
+    private fun showHistoryDialog() {
+        // the main screen uses the AppCompat based FilePickerTheme, so keep dialogs consistent
+        val context = ContextThemeWrapper(requireContext(), R.style.FilePickerTheme)
+        // lateinit: the listener is only invoked after show() has returned
+        lateinit var shownDialog: AlertDialog
+        val dialog = HistoryDialog(context)
+        dialog.listener = object : HistoryDialog.Listener {
+            override fun onPlay(entry: PlaybackHistory.Entry, fromStart: Boolean) {
+                if (::shownDialog.isInitialized)
+                    shownDialog.dismiss()
+                playHistoryEntry(entry, fromStart)
+            }
+
+            override fun onRemoved(entry: PlaybackHistory.Entry) {
+                refreshResumeCard()
+            }
+
+            override fun onCleared() {
+                refreshResumeCard()
+            }
+        }
+        shownDialog = dialog.show()
+    }
+
+    /** Opens the player, resuming at the stored position unless [fromStart] is set. */
+    private fun playHistoryEntry(entry: PlaybackHistory.Entry, fromStart: Boolean) {
+        val resumeMs = if (fromStart) null
+            else PlaybackHistory.getResumePosition(requireContext(), entry.uri)
+        // a content:// entry is only playable again while we still hold its read grant;
+        // otherwise ask the system picker for access to that same document
+        if (entry.uri.startsWith("content://") && !canRead(entry.uri)) {
+            try {
+                historyOpener.launch(
+                    Intent(Intent.ACTION_OPEN_DOCUMENT).apply {
+                        addCategory(Intent.CATEGORY_OPENABLE)
+                        type = "*/*"
+                        putExtra("android.provider.extra.INITIAL_URI", Uri.parse(entry.uri))
+                        addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION or
+                                Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION)
+                    }
+                )
+            } catch (e: ActivityNotFoundException) {
+                Log.w(TAG, "No document picker available", e)
+            }
+            return
+        }
+        playFile(entry.uri, resumeMs)
+    }
+
+    private fun canRead(uri: String): Boolean = try {
+        requireContext().contentResolver.openFileDescriptor(Uri.parse(uri), "r")?.use { true } ?: false
+    } catch (e: Exception) {
+        false
     }
 
     private fun saveChoice(type: String, data: String? = null) {
@@ -207,7 +325,7 @@ class MainScreenFragment : Fragment(R.layout.fragment_main_screen) {
         }
     }
 
-    private fun playFile(filepath: String) {
+    private fun playFile(filepath: String, startPositionMs: Long? = null) {
         val i: Intent
         if (filepath.startsWith("content://")) {
             i = Intent(Intent.ACTION_VIEW, Uri.parse(filepath))
@@ -216,6 +334,9 @@ class MainScreenFragment : Fragment(R.layout.fragment_main_screen) {
             // if we pass 'filepath' it will go directly to mpv without any processing
             i.putExtra("filepath", filepath)
         }
+        // resume where the user left off (read by MPVActivity.parseIntentExtras)
+        if (startPositionMs != null && startPositionMs > 0L)
+            i.putExtra("position", startPositionMs.toInt())
         i.setClass(requireContext(), MPVActivity::class.java)
         playerLauncher.launch(i)
     }

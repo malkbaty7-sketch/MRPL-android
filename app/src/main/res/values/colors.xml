@@ -4,6 +4,11 @@
     <item name="primary_dark" type="color">@color/primary</item>
     <item name="accent" type="color">@color/primary</item>
 
+    <!-- MRPL copper accent used by the playback history UI -->
+    <color name="tint_resume_accent">#b87333</color>
+    <color name="resume_card_bg">#14000000</color>
+    <color name="resume_card_stroke">#33b87333</color>
+
     <color name="tint_normal">#ffffff</color>
     <color name="tint_disabled">#3c3c3c</color>
 

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Dark variants for the playback history card -->
+    <color name="resume_card_bg">#1AFFFFFF</color>
+    <color name="resume_card_stroke">#4Db87333</color>
+</resources>
