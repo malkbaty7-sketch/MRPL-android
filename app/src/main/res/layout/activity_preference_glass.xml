@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Host for the preference screens, liquid glass edition.
+
+  The container keeps the id R.id.main because PreferenceActivity replaces fragments inside it.
+  A translucent title bar sits at the top (section name + back button) and the preference list
+  renders below it on the mesh background. Going edge-to-edge is handled in the activity, where the
+  insets are applied to this LinearLayout instead of the old FrameLayout.
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/prefRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <LinearLayout
+        android:id="@+id/prefHeader"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="8dp"
+        android:paddingTop="10dp"
+        android:paddingEnd="16dp"
+        android:paddingBottom="10dp">
+
+        <ImageButton
+            android:id="@+id/prefBackBtn"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:background="@drawable/lg_glass_nav_button"
+            android:contentDescription="@string/action_back"
+            android:padding="12dp"
+            android:src="@drawable/ic_lg_back_24dp" />
+
+        <TextView
+            android:id="@+id/prefTitle"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="12dp"
+            android:layout_weight="1"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:textColor="@color/lg_text_primary"
+            android:textSize="22sp"
+            android:textStyle="bold"
+            tools:text="@string/title_activity_settings" />
+    </LinearLayout>
+
+    <FrameLayout
+        android:id="@+id/main"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1" />
+
+</LinearLayout>

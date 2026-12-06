@@ -204,6 +204,14 @@
     <string name="pref_edit_input_conf">Edit input.conf</string>
     <string name="pref_edit_input_conf_message">You can edit input.conf here, this is mainly useful for TV remotes and keyboards.\n\nImportant: MRPL has some hardcoded keys which can\'t be redefined here, e.g. \'j\' to cycle subtitles.</string>
 
+    <string name="action_back">Back</string>
+
+    <!-- Liquid glass file browser -->
+    <string name="action_go_up">Go to parent folder</string>
+    <string name="action_pick_this_folder">Choose this folder</string>
+    <string name="filepicker_empty">This folder is empty</string>
+    <string name="filepicker_loading">Loading…</string>
+
     <!-- Liquid glass launcher screen -->
     <string name="glass_hero_title">Your library</string>
     <string name="glass_hero_subtitle">Play any movie or audio file in high quality</string>

@@ -231,12 +231,12 @@
             android:name=".FilePickerActivity"
             android:configChanges="orientation|screenSize"
             android:screenOrientation="behind"
-            android:theme="@style/FilePickerThemeSpecial"
+            android:theme="@style/GlassFilePickerTheme"
             android:exported="false" />
 
         <activity
             android:name=".preferences.PreferenceActivity"
-            android:theme="@style/AppTheme.Preference"
+            android:theme="@style/GlassPreferenceTheme"
             android:parentActivityName=".MainActivity"
             android:launchMode="singleTop"
             android:exported="false"

@@ -5,7 +5,9 @@ import android.content.pm.PackageManager
 import android.os.Build
 import android.os.Bundle
 import android.view.MenuItem
-import android.widget.FrameLayout
+import android.widget.ImageButton
+import android.widget.LinearLayout
+import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
@@ -15,7 +17,9 @@ import androidx.fragment.app.FragmentManager
 import androidx.preference.Preference
 import androidx.preference.PreferenceFragmentCompat
 import androidx.preference.PreferenceManager
+import androidx.core.view.isVisible
 import com.google.android.material.color.DynamicColors
+import `is`.xyz.mpv.databinding.ActivityPreferenceGlassBinding
 import `is`.xyz.mpv.PlaybackHistory
 import `is`.xyz.mpv.R
 
@@ -23,6 +27,8 @@ class PreferenceActivity : AppCompatActivity(),
     PreferenceFragmentCompat.OnPreferenceStartFragmentCallback,
     SharedPreferences.OnSharedPreferenceChangeListener, FragmentManager.OnBackStackChangedListener {
     private lateinit var preferences: SharedPreferences
+    private var contentTitle: TextView? = null
+    private var backButton: ImageButton? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -35,15 +41,13 @@ class PreferenceActivity : AppCompatActivity(),
         enableEdgeToEdge()
         `is`.xyz.mpv.GlassAppearance.applyToWindow(this)
 
-        val frameLayout = FrameLayout(this).apply {
-            id = R.id.main
-            layoutParams = FrameLayout.LayoutParams(
-                FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT
-            )
-        }
-        setContentView(frameLayout)
-        supportActionBar?.elevation = 0F
-        ViewCompat.setOnApplyWindowInsetsListener(frameLayout) { v, insets ->
+        val binding = ActivityPreferenceGlassBinding.inflate(layoutInflater)
+        setContentView(binding.root)
+        contentTitle = binding.prefTitle
+        backButton = binding.prefBackBtn
+        backButton?.isVisible = false
+        binding.prefBackBtn.setOnClickListener { onBackPressedDispatcher.onBackPressed() }
+        ViewCompat.setOnApplyWindowInsetsListener(binding.root) { v, insets ->
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
             insets
@@ -62,7 +66,17 @@ class PreferenceActivity : AppCompatActivity(),
         if (supportFragmentManager.backStackEntryCount == 0) {
             setTitle(R.string.title_activity_settings)
         }
+        // the header shows a back button only when there is somewhere to go back to
+        backButton?.isVisible = supportFragmentManager.backStackEntryCount > 0
     }
+
+    /** Mirrors setTitle() into the glass header, which replaces the ActionBar. */
+    override fun setTitle(title: CharSequence?) {
+        super.setTitle(title)
+        contentTitle?.text = title
+    }
+
+    override fun setTitle(titleId: Int) = setTitle(getText(titleId))
 
     override fun onSaveInstanceState(outState: Bundle) {
         super.onSaveInstanceState(outState)

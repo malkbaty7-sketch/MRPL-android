@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Dark-mode bottom scrim: fades into the dark mesh background.
+  The end colour matches lg_bg_bottom so the fade is invisible where it meets the dock.
+-->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <gradient
+        android:angle="270"
+        android:startColor="#00111B47"
+        android:centerColor="#B3111B47"
+        android:endColor="#FF111B47"
+        android:type="linear" />
+</shape>

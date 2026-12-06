@@ -2,8 +2,10 @@ package `is`.xyz.mpv
 
 import android.app.Activity
 import android.content.Context
+import android.content.SharedPreferences
 import android.content.res.Configuration
 import android.os.Build
+import android.view.View
 import androidx.annotation.DrawableRes
 import androidx.core.content.ContextCompat
 
@@ -77,6 +79,41 @@ object GlassAppearance {
         controller.isAppearanceLightStatusBars = !dark
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O)
             controller.isAppearanceLightNavigationBars = !dark
+    }
+
+    /**
+     * Registers [listener] to run whenever one of the glass preference keys changes.
+     * The returned handle has to be kept alive by the caller (SharedPreferences only holds a
+     * weak reference), so screens store it in a field and unregister it in onDestroy.
+     */
+    fun registerOnChange(
+        context: Context,
+        listener: SharedPreferences.OnSharedPreferenceChangeListener,
+    ) {
+        prefs(context).registerOnSharedPreferenceChangeListener(listener)
+    }
+
+    fun unregisterOnChange(
+        context: Context,
+        listener: SharedPreferences.OnSharedPreferenceChangeListener,
+    ) {
+        prefs(context).unregisterOnSharedPreferenceChangeListener(listener)
+    }
+
+    /**
+     * Draws a glass background behind [view] according to the current preferences.
+     * Used by screens whose rows and lists are created programmatically.
+     */
+    fun applyGlassBackground(view: View, round: Boolean = false) {
+        val context = view.context
+        val glassy = isGlassEnabled(context) && useTranslucency(context)
+        view.setBackgroundResource(
+            when {
+                !glassy -> R.drawable.lg_mesh_flat
+                round -> R.drawable.lg_glass_surface_round
+                else -> R.drawable.lg_glass_surface
+            }
+        )
     }
 
     private fun prefs(context: Context) = Compat.getDefaultSharedPreferences(context)

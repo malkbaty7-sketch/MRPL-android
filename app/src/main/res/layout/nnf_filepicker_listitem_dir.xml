@@ -24,7 +24,7 @@
         android:adjustViewBounds="true"
         android:scaleType="center"
         app:srcCompat="@drawable/nnf_ic_folder_black_48dp"
-        app:tint="?attr/colorAccent"
+        app:tint="@color/lg_accent"
         android:visibility="visible"
         tools:ignore="ContentDescription" />
 
@@ -36,7 +36,12 @@
         android:layout_weight="1"
         android:minHeight="?listPreferredItemHeight"
         android:gravity="center_vertical"
-        android:padding="8dp"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:paddingTop="8dp"
+        android:paddingBottom="8dp"
+        android:textColor="@color/lg_text_primary"
+        android:textSize="16sp"
         android:text="@string/nnf_name" />
 
 </LinearLayout>

@@ -173,4 +173,55 @@
         <item name="android:scaleType">fitCenter</item>
     </style>
 
+    <!--
+      Glass theme for the file browser. Extends the existing FilePickerThemeSpecial (transparent
+      system bars, ActionBar kept - the browser needs it for the storage/filter actions) and layers
+      the liquid-glass palette + a translucent ActionBar surface on top.
+    -->
+    <style name="GlassFilePickerTheme" parent="FilePickerThemeSpecial">
+        <item name="android:windowBackground">@drawable/lg_mesh_background</item>
+        <item name="colorPrimary">@color/lg_accent</item>
+        <item name="colorAccent">@color/lg_accent</item>
+        <item name="nnf_separator_color">@color/lg_glass_stroke_bottom</item>
+        <item name="android:textColorPrimary">@color/lg_text_primary</item>
+        <item name="android:textColorSecondary">@color/lg_text_secondary</item>
+        <item name="alertDialogTheme">@style/GlassAlertDialog</item>
+        <item name="actionBarStyle">@style/Widget.LiquidGlass.ActionBar</item>
+    </style>
+
+    <!-- Translucent ActionBar: the mesh gradient shows through it -->
+    <style name="Widget.LiquidGlass.ActionBar" parent="Widget.AppCompat.ActionBar.Solid">
+        <item name="android:background">@drawable/lg_glass_surface_bar</item>
+        <item name="background">@drawable/lg_glass_surface_bar</item>
+        <item name="titleTextStyle">@style/TextAppearance.LiquidGlass.Title.Small</item>
+    </style>
+
+    <style name="TextAppearance.LiquidGlass.Title.Small" parent="TextAppearance.AppCompat.Widget.ActionBar.Title">
+        <item name="android:textColor">@color/lg_text_primary</item>
+        <item name="android:textSize">18sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <!-- Rows of the glass file list -->
+    <style name="LiquidGlassFileRow">
+        <item name="android:minHeight">64dp</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:paddingStart">16dp</item>
+        <item name="android:paddingEnd">16dp</item>
+    </style>
+
+    <!--
+      Glass theme for the settings screens. The host layout draws its own translucent header, so
+      the Material3 ActionBar is dropped and the mesh gradient becomes the window background.
+    -->
+    <style name="GlassPreferenceTheme" parent="AppTheme.Preference">
+        <item name="windowActionBar">false</item>
+        <item name="windowNoTitle">true</item>
+        <item name="android:windowBackground">@drawable/lg_mesh_background</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="colorPrimary">@color/lg_accent</item>
+        <item name="android:colorBackground">@android:color/transparent</item>
+    </style>
+
 </resources>

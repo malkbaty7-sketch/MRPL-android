@@ -4,6 +4,7 @@ import android.net.Uri;
 import android.view.View;
 
 import androidx.annotation.NonNull;
+import androidx.appcompat.app.AppCompatActivity;
 
 import is.xyz.filepicker.DocumentPickerFragment;
 
@@ -24,7 +25,14 @@ public class MPVDocumentPickerFragment extends DocumentPickerFragment {
         return true;
     }
 
+    @Override
+    public void onChangePath(Uri file) {
+        AppCompatActivity activity = (AppCompatActivity) getActivity();
+        if (activity instanceof FilePickerActivity)
+            ((FilePickerActivity) activity).onPickerPathChanged();
+    }
+
     public boolean isBackTop() {
-        return mCurrentPath.equals(getRoot());
+        return mCurrentPath == null || mCurrentPath.equals(getRoot());
     }
 }

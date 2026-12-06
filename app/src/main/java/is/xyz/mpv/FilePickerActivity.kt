@@ -10,14 +10,20 @@ import android.os.Bundle
 import androidx.preference.PreferenceManager
 import android.util.Log
 import android.view.*
+import android.widget.ImageButton
+import android.widget.LinearLayout
 import android.widget.PopupMenu
+import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.addCallback
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.util.Predicate
+import androidx.core.view.ViewCompat
 import androidx.core.view.WindowCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
 import androidx.recyclerview.widget.RecyclerView
 import `is`.xyz.filepicker.DocumentPickerFragment
@@ -47,8 +53,8 @@ class FilePickerActivity : AppCompatActivity(), AbstractFilePickerFragment.OnFil
         Log.v(TAG, "FilePickerActivity: created")
 
         setContentView(R.layout.activity_filepicker)
-        supportActionBar?.title = ""
         supportActionBar?.hide()
+        setupGlassDock()
 
         onBackPressedDispatcher.addCallback(this) {
             onBackPressedImpl()
@@ -90,6 +96,99 @@ class FilePickerActivity : AppCompatActivity(), AbstractFilePickerFragment.OnFil
             setReorderingAllowed(true)
             add(R.id.fragment_container_view, ChoiceFragment::class.java, args, null)
             commit()
+        }
+    }
+
+    /**
+     * Wires the floating glass dock at the bottom of the browser.
+     *
+     * The dock reports where we are and offers "up", "choose this folder" and the options menu,
+     * so the browser works without the ActionBar. Its bottom padding is the navigation-bar inset,
+     * which keeps the buttons clear of the system bar in every language and orientation instead of
+     * relying on a fixed margin.
+     */
+    private fun setupGlassDock() {
+        val dock = findViewById<LinearLayout>(R.id.glassDock)
+        val upBtn = findViewById<ImageButton>(R.id.dockUpBtn)
+        val chooseBtn = findViewById<ImageButton>(R.id.dockChooseBtn)
+        val menuBtn = findViewById<ImageButton>(R.id.dockMenuBtn)
+
+        // navigation bar inset as padding (keeps the buttons above the system bar)
+        ViewCompat.setOnApplyWindowInsetsListener(dock) { view, insets ->
+            val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+            view.setPadding(
+                view.paddingLeft, view.paddingTop, view.paddingRight,
+                8.dp + bars.bottom
+            )
+            // reserve room under the list so the last row is never hidden by the dock
+            findViewById<View>(android.R.id.list)?.let { list ->
+                ViewCompat.setPaddingRelative(
+                    list, list.paddingStart, list.paddingTop, list.paddingEnd,
+                    132.dp + bars.bottom
+                )
+            }
+            insets
+        }
+
+        upBtn.setOnClickListener { onBackPressedImpl() }
+        chooseBtn.setOnClickListener { chooseCurrentFolder() }
+        menuBtn.setOnClickListener { showOptionsMenu(menuBtn) }
+
+        updateDock()
+    }
+
+    private val Int.dp: Int get() = (this * resources.displayMetrics.density).toInt()
+
+    /** Refreshes the folder label in the dock for whichever picker is active. */
+    private fun updateDock() {
+        val pathView = findViewById<TextView>(R.id.dockPath) ?: return
+        val subView = findViewById<TextView>(R.id.dockSubPath)
+        val upBtn = findViewById<ImageButton>(R.id.dockUpBtn)
+        val chooseBtn = findViewById<ImageButton>(R.id.dockChooseBtn)
+
+        val current: String? = when {
+            fragment != null -> (fragment!!.currentDir as? File)?.absolutePath
+            fragment2 != null -> (fragment2!!.currentDir as? Uri)?.toString()
+            else -> null
+        }
+
+        if (current == null) {
+            pathView.setText(R.string.filepicker_loading)
+            subView.text = ""
+            chooseBtn.isVisible = false
+            return
+        }
+
+        val atRoot = fragment?.isBackTop ?: (fragment2?.isBackTop ?: false)
+        upBtn.isEnabled = !atRoot
+        pathView.text = current.trimEnd('/').substringAfterLast('/').ifEmpty { current }
+        subView.text = current
+        chooseBtn.isVisible = allowPickingDirectory
+    }
+
+    /** Picks the folder currently shown (only meaningful when the caller allowed directories). */
+    private fun chooseCurrentFolder() {
+        fragment?.let {
+            val dir = it.currentDir as? File ?: return
+            if (allowPickingDirectory)
+                finishWithResult(RESULT_OK, dir.absolutePath)
+            return
+        }
+        fragment2?.let {
+            val uri = it.currentDir as? Uri ?: return
+            if (allowPickingDirectory)
+                finishWithResult(RESULT_OK, it.pathToString(uri))
+        }
+    }
+
+    /** Opens the storage/filter actions as a popup anchored on the dock button. */
+    private fun showOptionsMenu(anchor: View) {
+        PopupMenu(this, anchor).apply {
+            setOnMenuItemClickListener {
+                this@FilePickerActivity.onOptionsItemSelected(it)
+            }
+            this@FilePickerActivity.inflateOptionsMenu(menu)
+            show()
         }
     }
 
@@ -179,6 +278,9 @@ class FilePickerActivity : AppCompatActivity(), AbstractFilePickerFragment.OnFil
             else -> return false
         }
     }
+
+    /** Called by the picker fragments whenever the visible folder changes. */
+    internal fun onPickerPathChanged() = updateDock()
 
     private fun initFilePicker() {
         // Create fragment first

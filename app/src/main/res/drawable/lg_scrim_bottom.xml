@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Bottom scrim for the sticky glass bar: fades the list into the mesh background.
+  The end colour matches lg_bg_bottom so the fade is invisible where it meets the dock.
+-->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <gradient
+        android:angle="270"
+        android:startColor="#00EDF3FF"
+        android:centerColor="#B3E4E9FC"
+        android:endColor="#FFEDF3FF"
+        android:type="linear" />
+</shape>

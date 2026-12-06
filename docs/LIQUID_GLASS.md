@@ -72,3 +72,37 @@
   فيتبع لغة الجهاز تلقائيًا.
 * كل ألوان الزجاج لها مقابل في `values-night`، و`GlassAppearance.applyToWindow` يضبط لون أيقونات
   شريط الحالة حسب وضع النظام.
+
+## مستكشف الملفات
+
+![مستكشف الملفات — الوضع الفاتح](images/glass-filepicker-light.png)
+
+`FilePickerActivity` يعمل الآن بسمة `GlassFilePickerTheme` (ترث `FilePickerThemeSpecial`، أي AppCompat):
+
+| الجزء | التنفيذ |
+| --- | --- |
+| خلفية الشاشة | `lg_mesh_background` عبر `android:windowBackground` |
+| شريط لاصق سفلي | `lg_glass_surface_bar` + `lg_scrim_bottom` (تلاشي الصفوف تحته) |
+| أزرار الدوك | `lg_glass_nav_button` + أيقونات `ic_lg_back` / `ic_lg_check` / `ic_lg_menu` |
+| صفوف الملفات | `nnf_filepicker_listitem_*.xml` بألوان الزجاج ومقاس 64dp |
+
+### حل مشكلة التداخل والهوامش السفلية (RTL)
+
+المشكلة القديمة: شريط سفلي بهامش ثابت يتصادم مع شريط التنقل، وأزرار تتزاحم في العربية.
+الحل المطبّق:
+
+1. **الهوامش من `WindowInsets` لا من أرقام ثابتة**: الدوك يأخذ `systemBars.bottom` كـ`paddingBottom`،
+   و`RecyclerView` يأخذ `132dp + systemBars.bottom` كـ`paddingBottom`، فلا صف مخفي ولا زر داخل شريط النظام.
+2. **لا ازدواج في التنسيق**: المسافات الأفقية كلها `start/end`، والسهم يستخدم `android:autoMirrored`،
+   فتنعكس الواجهة تلقائيًا في العربية دون قلب يدوي.
+3. **لا تداخل نصي**: اسم المجلد والمسار في `TextView` اثنين بـ`ellipsize="start"` و`maxLines="1"`،
+   بينما الأزرار في أطراف الشاشة (`start` و`end`) والنص يأخذ `layout_weight="1"` بينهما.
+
+## شاشات الإعدادات
+
+- `GlassPreferenceTheme` (ترث `AppTheme.Preference` بلا ActionBar) + تخطيط `activity_preference_glass.xml`
+  بترويسة زجاجية (عنوان القسم + زر رجوع دائري).
+- الحاوية تحتفظ بالمعرّف `R.id.main` لأن `PreferenceActivity` تستبدل الـ fragments بداخلها.
+- زر الرجوع يظهر فقط عند وجود شاشة أعمق في الـ back stack.
+
+![مستكشف الملفات — الوضع الداكن](images/glass-filepicker-dark.png)
