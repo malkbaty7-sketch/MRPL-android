@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+      Liquid Glass look — light variant.
+      The palette keeps MRPL's copper accent and adds a soft lavender → periwinkle mesh wash,
+      plus a copper glow, so the translucent glass surfaces have real colour to pick up.
+      Colours are AARRGGBB.
+    -->
+
+    <!-- Mesh gradient drawn behind the main screen -->
+    <color name="lg_bg_top">#FFF4ECFF</color>
+    <color name="lg_bg_middle">#FFD3C9F6</color>
+    <color name="lg_bg_bottom">#FFEDF3FF</color>
+    <color name="lg_glow">#33E8A860</color>
+    <color name="lg_glow_violet">#4DA98CFF</color>
+
+    <!-- Glass surfaces: low fill alpha is what makes the mesh show through -->
+    <color name="lg_glass_top">#5CFFFFFF</color>
+    <color name="lg_glass_bottom">#14FFFFFF</color>
+    <color name="lg_glass_fill">#7AFFFFFF</color>
+    <color name="lg_glass_fill_strong">#CCFFFFFF</color>
+    <color name="lg_glass_stroke_top">#E6FFFFFF</color>
+    <color name="lg_glass_stroke_bottom">#40B87333</color>
+
+    <!-- Opaque fallback used when the user picks "Simple" or reduces transparency -->
+    <color name="lg_glass_opaque">#FFFDFBFF</color>
+
+    <!-- Text -->
+    <color name="lg_text_primary">#FF19152E</color>
+    <color name="lg_text_secondary">#FF5B5578</color>
+
+    <!-- Buttons / accents -->
+    <color name="lg_accent">#FFB87333</color>
+    <color name="lg_accent_text">#FFFFFFFF</color>
+    <color name="lg_tile_emerald">#E6229A8A</color>
+    <color name="lg_tile_copper">#E6B87333</color>
+    <color name="lg_tile_indigo">#E66D57E6</color>
+    <color name="lg_ripple">#33B87333</color>
+</resources>

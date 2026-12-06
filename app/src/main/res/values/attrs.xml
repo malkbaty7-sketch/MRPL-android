@@ -22,4 +22,11 @@
     <attr name="nnf_separator_color" format="color"/>
     <!-- Drawable to use as a divider between list items (optional) -->
     <attr name="nnf_list_item_divider" format="reference"/>
+
+    <!-- Liquid glass appearance, read by GlassAppearance -->
+    <!-- values: liquid (translucent) | simple (opaque) -->
+    <attr name="lgGlassStyle" format="enum">
+        <enum name="liquid" value="0" />
+        <enum name="simple" value="1" />
+    </attr>
 </resources>

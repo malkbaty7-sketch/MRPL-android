@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- MRPL liquid-glass icon set: 24dp grid, 2dp round strokes, consistent optical weight. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24"
+    android:tint="?attr/colorControlNormal">
+    <path
+        android:pathData="M 12 16.4 a 4.4 4.4 0 1 0 0 -8.8 a 4.4 4.4 0 1 0 0 8.8 z"
+        android:strokeAlpha="1"
+        android:strokeColor="?attr/colorControlNormal"
+        android:strokeWidth="1.9"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:fillColor="@android:color/transparent" />
+    <path
+        android:pathData="M 12 2.6 v 2.2"
+        android:strokeAlpha="1"
+        android:strokeColor="?attr/colorControlNormal"
+        android:strokeWidth="1.9"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:fillColor="@android:color/transparent" />
+    <path
+        android:pathData="M 12 19.2 v 2.2"
+        android:strokeAlpha="1"
+        android:strokeColor="?attr/colorControlNormal"
+        android:strokeWidth="1.9"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:fillColor="@android:color/transparent" />
+    <path
+        android:pathData="M 2.6 12 h 2.2"
+        android:strokeAlpha="1"
+        android:strokeColor="?attr/colorControlNormal"
+        android:strokeWidth="1.9"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:fillColor="@android:color/transparent" />
+    <path
+        android:pathData="M 19.2 12 h 2.2"
+        android:strokeAlpha="1"
+        android:strokeColor="?attr/colorControlNormal"
+        android:strokeWidth="1.9"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:fillColor="@android:color/transparent" />
+    <path
+        android:pathData="M 5.4 5.4 l 1.6 1.6"
+        android:strokeAlpha="1"
+        android:strokeColor="?attr/colorControlNormal"
+        android:strokeWidth="1.9"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:fillColor="@android:color/transparent" />
+    <path
+        android:pathData="M 17 17 l 1.6 1.6"
+        android:strokeAlpha="1"
+        android:strokeColor="?attr/colorControlNormal"
+        android:strokeWidth="1.9"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:fillColor="@android:color/transparent" />
+    <path
+        android:pathData="M 18.6 5.4 L 17 7"
+        android:strokeAlpha="1"
+        android:strokeColor="?attr/colorControlNormal"
+        android:strokeWidth="1.9"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:fillColor="@android:color/transparent" />
+    <path
+        android:pathData="M 7 17 l -1.6 1.6"
+        android:strokeAlpha="1"
+        android:strokeColor="?attr/colorControlNormal"
+        android:strokeWidth="1.9"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:fillColor="@android:color/transparent" />
+</vector>

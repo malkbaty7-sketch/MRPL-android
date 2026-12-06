@@ -1,0 +1,28 @@
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <SwitchPreferenceCompat
+        android:key="glass_theme"
+        android:title="@string/glass_use_glass_theme"
+        android:summary="@string/glass_use_glass_theme_desc"
+        android:defaultValue="true"
+        app:iconSpaceReserved="false" />
+
+    <ListPreference
+        android:key="glass_style"
+        android:title="@string/glass_section_appearance"
+        android:entries="@array/glass_style_entries"
+        android:entryValues="@array/glass_style_values"
+        android:defaultValue="liquid"
+        android:dependency="glass_theme"
+        app:iconSpaceReserved="false" />
+
+    <SwitchPreferenceCompat
+        android:key="reduce_transparency"
+        android:title="@string/glass_reduce_transparency"
+        android:summary="@string/glass_reduce_transparency_desc"
+        android:defaultValue="false"
+        android:dependency="glass_theme"
+        app:iconSpaceReserved="false" />
+
+</PreferenceScreen>

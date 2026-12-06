@@ -15,6 +15,9 @@ class MainActivity : AppCompatActivity(R.layout.activity_main) {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
+        // transparent system bars with the right icon colour for the mesh background
+        GlassAppearance.applyToWindow(this)
+
         // Edge-to-edge for Android 15+ enforcement (works on all versions via AndroidX)
         Compat.setupEdgeToEdge(this)
 

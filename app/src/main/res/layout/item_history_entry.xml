@@ -22,8 +22,8 @@
         android:layout_width="28dp"
         android:layout_height="28dp"
         android:contentDescription="@null"
-        app:srcCompat="@drawable/ic_history_24dp"
-        app:tint="?attr/colorPrimary" />
+        app:srcCompat="@drawable/ic_lg_history_24dp"
+        app:tint="@color/lg_accent" />
 
     <LinearLayout
         android:layout_width="0dp"
@@ -39,7 +39,7 @@
             android:layout_height="wrap_content"
             android:ellipsize="middle"
             android:maxLines="1"
-            android:textColor="?android:textColorPrimary"
+            android:textColor="@color/lg_text_primary"
             android:textSize="16sp"
             tools:text="تقرير.الفيديو.mkv" />
 
@@ -48,7 +48,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:maxLines="1"
-            android:textColor="?android:textColorSecondary"
+            android:textColor="@color/lg_text_secondary"
             android:textSize="12sp"
             tools:text="٪٢٤ · ٢٤:٣١ / ١:٤٢:٠٠" />
 
@@ -69,5 +69,5 @@
         android:layout_height="48dp"
         android:contentDescription="@string/history_remove_entry"
         app:srcCompat="@drawable/ic_close_24dp"
-        app:tint="?attr/colorOnSurfaceVariant" />
+        app:tint="@color/lg_text_secondary" />
 </LinearLayout>
