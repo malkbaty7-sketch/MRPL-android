@@ -206,6 +206,14 @@
     <string name="pref_edit_input_conf">تحرير input.conf</string>
     <string name="pref_edit_input_conf_message">يمكنك تعديل input.conf من هنا، وهو مفيد أساسًا لريموت التلفاز ولوحة المفاتيح.\n\nمهم: لدى MRPL بعض المفاتيح المضمّنة التي لا يمكن إعادة تعريفها هنا، مثل \'j\' للتنقّل بين الترجمات.</string>
 
+    <string name="action_back">رجوع</string>
+
+    <!-- Liquid glass file browser -->
+    <string name="action_go_up">الصعود إلى المجلد الأعلى</string>
+    <string name="action_pick_this_folder">اختيار هذا المجلد</string>
+    <string name="filepicker_empty">هذا المجلد فارغ</string>
+    <string name="filepicker_loading">جارٍ التحميل…</string>
+
     <!-- Liquid glass launcher screen -->
     <string name="glass_hero_title">مكتبتك</string>
     <string name="glass_hero_subtitle">شغّل أي فيلم أو مقطع صوتي بجودة عالية</string>

@@ -40,7 +40,7 @@ public class MPVFilePickerFragment extends FilePickerFragment {
     }
 
     public boolean isBackTop() {
-        return mCurrentPath.equals(getRoot());
+        return mCurrentPath == null || mCurrentPath.equals(getRoot());
     }
 
     private @NonNull String makeRelative(@NonNull String path) {
@@ -54,8 +54,14 @@ public class MPVFilePickerFragment extends FilePickerFragment {
 
     @Override
     public void onChangePath(File file) {
-        ActionBar bar = ((AppCompatActivity)getActivity()).getSupportActionBar();
+        AppCompatActivity activity = (AppCompatActivity) getActivity();
+        if (activity == null)
+            return;
+        ActionBar bar = activity.getSupportActionBar();
         if (file != null && bar != null)
             bar.setSubtitle(makeRelative(file.getPath()));
+        // keep the floating glass dock in sync with the current folder
+        if (activity instanceof FilePickerActivity)
+            ((FilePickerActivity) activity).onPickerPathChanged();
     }
 }
