@@ -16,6 +16,9 @@ an Arabic interface and further improvements.
 * Play network streams with the "Open URL" function
 * Background playback, Picture-in-Picture, keyboard input supported
 * Full Arabic localization (25 locales in total)
+* Liquid glass home screen: a gradient mesh background with translucent surfaces, 15 matching
+  line icons, light/dark variants and a Simple (opaque) mode plus a reduce-transparency switch
+  ([details](docs/LIQUID_GLASS.md))
 
 ### Library?
 

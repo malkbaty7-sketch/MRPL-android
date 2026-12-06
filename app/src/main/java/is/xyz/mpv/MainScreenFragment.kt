@@ -96,6 +96,14 @@ class MainScreenFragment : Fragment(R.layout.fragment_main_screen) {
         binding = FragmentMainScreenBinding.bind(view)
 
         Utils.handleInsetsAsPadding(binding.root)
+        applyGlassAppearance()
+
+        binding.tileRecent.setOnClickListener {
+            binding.historyBtn.callOnClick()
+        }
+        binding.tileVideo.setOnClickListener {
+            binding.filepickerBtn.callOnClick()
+        }
 
         binding.docBtn.setOnClickListener {
             try {
@@ -176,6 +184,8 @@ class MainScreenFragment : Fragment(R.layout.fragment_main_screen) {
 
     override fun onResume() {
         super.onResume()
+        if (::binding.isInitialized)
+            applyGlassAppearance()
         refreshResumeCard()
         if (firstRun) {
             restoreChoice()
@@ -184,6 +194,28 @@ class MainScreenFragment : Fragment(R.layout.fragment_main_screen) {
         }
         firstRun = false
         returningFromPlayer = false
+    }
+
+    /**
+     * Keeps the translucent surfaces in sync with the user's glass preference.
+     * Called on every resume so flipping a switch in the settings takes effect immediately.
+     */
+    private fun applyGlassAppearance() {
+        val context = context ?: return
+        val round = GlassAppearance.surfaceDrawable(context, round = true)
+        val surface = GlassAppearance.surfaceDrawable(context)
+
+        binding.actionPanel.setBackgroundResource(surface)
+        binding.historyBtn.setBackgroundResource(round)
+        binding.settingsBtn.setBackgroundResource(round)
+        binding.resumeContainer.resumeCard.setBackgroundResource(surface)
+
+        // the gradient background is only shown while the glass look and translucency are on
+        val glassy = GlassAppearance.isGlassEnabled(context) &&
+                GlassAppearance.useTranslucency(context)
+        activity?.window?.setBackgroundDrawableResource(
+            if (glassy) R.drawable.lg_mesh_background else R.drawable.lg_mesh_flat
+        )
     }
 
     // Playback history / resume

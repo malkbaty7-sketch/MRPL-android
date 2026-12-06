@@ -64,4 +64,113 @@
     <style name="Preference.SwitchPreferenceCompat" parent="Preference.SwitchPreferenceCompat.Material" tools:override="true">
         <item name="android:widgetLayout">@layout/material_preferences_switch</item>
     </style>
+    <!--
+      Liquid glass theme for the launcher screen.
+      Extends the existing AppCompat based FilePickerTheme so every widget the app already uses
+      keeps working, but adds the translucent surfaces, the mesh background and the glass
+      text colours. The player itself keeps using AppTheme (black, edge-to-edge).
+    -->
+    <style name="GlassMainTheme" parent="FilePickerTheme">
+        <item name="android:windowBackground">@drawable/lg_mesh_background</item>
+        <!-- the layout carries its own glass header, so drop the system ActionBar -->
+        <item name="windowActionBar">false</item>
+        <item name="windowNoTitle">true</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+
+        <!-- glass surfaces -->
+        <item name="lgGlassStyle">liquid</item>
+        <item name="colorPrimary">@color/lg_accent</item>
+        <item name="colorAccent">@color/lg_accent</item>
+        <item name="android:textColorPrimary">@color/lg_text_primary</item>
+        <item name="android:textColorSecondary">@color/lg_text_secondary</item>
+        <item name="alertDialogTheme">@style/GlassAlertDialog</item>
+
+        <!-- button styles used on the main screen -->
+        <item name="android:buttonStyle">@style/Widget.LiquidGlass.Button</item>
+    </style>
+
+    <style name="GlassAlertDialog" parent="FilePickerTheme.AlertDialog">
+        <item name="colorPrimary">@color/lg_accent</item>
+        <item name="android:textColorPrimary">@color/lg_text_primary</item>
+    </style>
+
+    <!-- Transparent, rounded button that sits on top of the mesh background -->
+    <style name="Widget.LiquidGlass.Button" parent="Widget.AppCompat.Button.Borderless">
+        <item name="android:background">@drawable/lg_glass_surface</item>
+        <item name="android:textColor">@color/lg_text_primary</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:paddingTop">12dp</item>
+        <item name="android:paddingBottom">12dp</item>
+        <item name="android:gravity">center</item>
+    </style>
+
+    <!-- Text style for section captions like "المظهر والإحساس" -->
+    <style name="TextAppearance.LiquidGlass.Caption" parent="TextAppearance.AppCompat.Caption">
+        <item name="android:textColor">@color/lg_text_secondary</item>
+        <item name="android:textSize">13sp</item>
+        <item name="android:letterSpacing">0.04</item>
+    </style>
+
+    <style name="TextAppearance.LiquidGlass.Title" parent="TextAppearance.AppCompat.Title">
+        <item name="android:textColor">@color/lg_text_primary</item>
+        <item name="android:textSize">30sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <!-- Rows of the translucent action panel on the main screen -->
+    <style name="LiquidGlassActionRow">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">64dp</item>
+        <item name="android:orientation">horizontal</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:paddingStart">10dp</item>
+        <item name="android:paddingEnd">10dp</item>
+        <item name="android:background">?attr/selectableItemBackground</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+    </style>
+
+    <style name="LiquidGlassActionIcon">
+        <item name="android:layout_width">26dp</item>
+        <item name="android:layout_height">26dp</item>
+        <item name="android:tint">@color/lg_accent</item>
+    </style>
+
+    <style name="LiquidGlassActionText">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:orientation">vertical</item>
+        <item name="android:paddingStart">14dp</item>
+        <item name="android:paddingEnd">8dp</item>
+    </style>
+
+    <style name="LiquidGlassActionTitle">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textColor">@color/lg_text_primary</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="LiquidGlassActionCaption">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textColor">@color/lg_text_secondary</item>
+        <item name="android:textSize">12sp</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:ellipsize">end</item>
+    </style>
+
+    <!-- chevron is drawn pointing back; mirror it for the "next" direction -->
+    <style name="LiquidGlassActionChevron">
+        <item name="android:layout_width">20dp</item>
+        <item name="android:layout_height">20dp</item>
+        <item name="android:tint">@color/lg_text_secondary</item>
+        <item name="android:scaleType">fitCenter</item>
+    </style>
+
 </resources>

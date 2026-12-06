@@ -100,7 +100,7 @@ internal class HistoryDialog(private val context: Context) {
         row.findViewById<ProgressBar>(R.id.historyProgress).progress = entry.progressPercent
 
         row.findViewById<ImageView>(R.id.historyIcon).setImageResource(
-            if (entry.hasResumePoint) R.drawable.ic_resume_24dp else R.drawable.ic_history_24dp
+            if (entry.hasResumePoint) R.drawable.ic_lg_play_24dp else R.drawable.ic_lg_history_24dp
         )
 
         row.setOnClickListener { listener?.onPlay(entry, false) }

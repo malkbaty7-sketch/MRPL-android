@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Liquid Glass look — dark variant: deep violet mesh with a molten copper glow. -->
+
+    <color name="lg_bg_top">#FF160F2E</color>
+    <color name="lg_bg_middle">#FF301A5E</color>
+    <color name="lg_bg_bottom">#FF111B47</color>
+    <color name="lg_glow">#59B87333</color>
+    <color name="lg_glow_violet">#66B349FF</color>
+
+    <color name="lg_glass_top">#4DFFFFFF</color>
+    <color name="lg_glass_bottom">#14FFFFFF</color>
+    <color name="lg_glass_fill">#3D2C1E52</color>
+    <color name="lg_glass_fill_strong">#5C3A2C6E</color>
+    <color name="lg_glass_stroke_top">#4DFFFFFF</color>
+    <color name="lg_glass_stroke_bottom">#26B87333</color>
+
+    <color name="lg_glass_opaque">#FF1E1738</color>
+
+    <color name="lg_text_primary">#FFFFFFFF</color>
+    <color name="lg_text_secondary">#FFC2BCDA</color>
+
+    <color name="lg_accent">#FFE0A063</color>
+    <color name="lg_accent_text">#FF1A1329</color>
+    <color name="lg_tile_emerald">#CC14776C</color>
+    <color name="lg_tile_copper">#CC9E6E22</color>
+    <color name="lg_tile_indigo">#CC5D47D6</color>
+    <color name="lg_ripple">#40E0A063</color>
+</resources>

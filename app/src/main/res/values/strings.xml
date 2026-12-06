@@ -204,6 +204,25 @@
     <string name="pref_edit_input_conf">Edit input.conf</string>
     <string name="pref_edit_input_conf_message">You can edit input.conf here, this is mainly useful for TV remotes and keyboards.\n\nImportant: MRPL has some hardcoded keys which can\'t be redefined here, e.g. \'j\' to cycle subtitles.</string>
 
+    <!-- Liquid glass launcher screen -->
+    <string name="glass_hero_title">Your library</string>
+    <string name="glass_hero_subtitle">Play any movie or audio file in high quality</string>
+    <string name="glass_tile_recent_hint">Continue where you stopped</string>
+    <string name="glass_tile_browse">Browse files</string>
+    <string name="glass_tile_browse_hint">From device storage and SD card</string>
+    <string name="glass_action_doc_caption">Pick a whole folder from the file system</string>
+    <string name="glass_action_url_caption">Live stream or network link</string>
+    <string name="glass_action_file_caption">The classic file browser</string>
+    <string name="glass_section_appearance">Appearance</string>
+    <string name="glass_style_liquid">Liquid glass</string>
+    <string name="glass_style_liquid_desc">Translucent surfaces over a colour gradient</string>
+    <string name="glass_style_simple">Simple</string>
+    <string name="glass_style_simple_desc">Opaque surfaces, clearer and easier on the battery</string>
+    <string name="glass_reduce_transparency">Reduce transparency</string>
+    <string name="glass_reduce_transparency_desc">Make glass surfaces opaque for better legibility</string>
+    <string name="glass_use_glass_theme">Liquid glass interface</string>
+    <string name="glass_use_glass_theme_desc">Use the gradient background and translucent surfaces on the home screen</string>
+
     <!-- Playback history / resume -->
     <string name="history_title">Playback history</string>
     <string name="history_empty">Nothing here yet. Files you play will show up in this list.</string>

@@ -9,7 +9,7 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:layout_marginBottom="16dp"
-    android:background="@drawable/bg_resume_card"
+    android:background="@drawable/lg_glass_surface"
     android:clickable="true"
     android:focusable="true"
     android:foreground="?attr/selectableItemBackground"
@@ -21,8 +21,8 @@
         android:layout_width="40dp"
         android:layout_height="40dp"
         android:contentDescription="@string/history_continue_watching"
-        app:srcCompat="@drawable/ic_resume_24dp"
-        app:tint="@color/tint_resume_accent" />
+        app:srcCompat="@drawable/ic_lg_history_24dp"
+        app:tint="@color/lg_accent" />
 
     <LinearLayout
         android:layout_width="0dp"
@@ -37,7 +37,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="@string/history_continue_watching"
-            android:textColor="@color/tint_resume_accent"
+            android:textColor="@color/lg_accent"
             android:textSize="12sp"
             android:textStyle="bold" />
 
@@ -47,7 +47,7 @@
             android:layout_height="wrap_content"
             android:ellipsize="middle"
             android:maxLines="1"
-            android:textColor="?android:textColorPrimary"
+            android:textColor="@color/lg_text_primary"
             android:textSize="16sp"
             tools:text="Film.Name.mkv" />
 
@@ -56,7 +56,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:maxLines="1"
-            android:textColor="?android:textColorSecondary"
+            android:textColor="@color/lg_text_secondary"
             android:textSize="12sp"
             tools:text="24:31 / 1:42:00 · 24%" />
 
@@ -67,7 +67,7 @@
             android:layout_height="4dp"
             android:layout_marginTop="6dp"
             android:max="100"
-            android:progressTint="@color/tint_resume_accent"
+            android:progressTint="@color/lg_accent"
             tools:progress="24" />
     </LinearLayout>
 
@@ -77,6 +77,6 @@
         android:layout_width="48dp"
         android:layout_height="48dp"
         android:contentDescription="@string/btn_play"
-        app:srcCompat="@drawable/ic_play_arrow_black_24dp"
-        app:tint="@color/tint_resume_accent" />
+        app:srcCompat="@drawable/ic_lg_play_24dp"
+        app:tint="@color/lg_accent" />
 </LinearLayout>

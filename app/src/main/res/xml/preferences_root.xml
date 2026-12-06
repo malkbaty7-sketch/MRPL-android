@@ -2,6 +2,11 @@
     xmlns:app="http://schemas.android.com/apk/res-auto">
 
     <Preference
+        app:fragment="is.xyz.mpv.preferences.PreferenceActivity$AppearancePreference"
+        app:icon="@drawable/ic_lg_glass_24dp"
+        app:summary="@string/glass_use_glass_theme_desc"
+        app:title="@string/glass_section_appearance" />
+    <Preference
         app:fragment="is.xyz.mpv.preferences.PreferenceActivity$GeneralPreference"
         app:icon="@drawable/round_palette_24"
         app:summary="@string/pref_header_general_summary"

@@ -206,6 +206,25 @@
     <string name="pref_edit_input_conf">تحرير input.conf</string>
     <string name="pref_edit_input_conf_message">يمكنك تعديل input.conf من هنا، وهو مفيد أساسًا لريموت التلفاز ولوحة المفاتيح.\n\nمهم: لدى MRPL بعض المفاتيح المضمّنة التي لا يمكن إعادة تعريفها هنا، مثل \'j\' للتنقّل بين الترجمات.</string>
 
+    <!-- Liquid glass launcher screen -->
+    <string name="glass_hero_title">مكتبتك</string>
+    <string name="glass_hero_subtitle">شغّل أي فيلم أو مقطع صوتي بجودة عالية</string>
+    <string name="glass_tile_recent_hint">تابع من حيث توقفت</string>
+    <string name="glass_tile_browse">تصفّح الملفات</string>
+    <string name="glass_tile_browse_hint">من ذاكرة الجهاز وبطاقة SD</string>
+    <string name="glass_action_doc_caption">اختيار مجلد كامل من نظام الملفات</string>
+    <string name="glass_action_url_caption">بث مباشر أو رابط شبكة</string>
+    <string name="glass_action_file_caption">مستكشف الملفات الكلاسيكي</string>
+    <string name="glass_section_appearance">المظهر والإحساس</string>
+    <string name="glass_style_liquid">الزجاج السائل</string>
+    <string name="glass_style_liquid_desc">أسطح شبه شفافة مع تدرّج لوني</string>
+    <string name="glass_style_simple">بسيط</string>
+    <string name="glass_style_simple_desc">أسطح معتمة، أوضح وأوفر للبطارية</string>
+    <string name="glass_reduce_transparency">تقليل الشفافية</string>
+    <string name="glass_reduce_transparency_desc">جعل الأسطح الزجاجية معتمة لتحسين الوضوح</string>
+    <string name="glass_use_glass_theme">واجهة الزجاج السائل</string>
+    <string name="glass_use_glass_theme_desc">استخدام خلفية التدرّج والأسطح الشفافة في الشاشة الرئيسية</string>
+
     <!-- Playback history / resume -->
     <string name="history_title">سجل المشاهدة</string>
     <string name="history_empty">لا يوجد شيء بعد. ستظهر هنا الملفات التي تشغّلها.</string>

@@ -33,6 +33,7 @@ class PreferenceActivity : AppCompatActivity(),
         if (preferences.getBoolean("material_you_theming", false))
             DynamicColors.applyToActivityIfAvailable(this)
         enableEdgeToEdge()
+        `is`.xyz.mpv.GlassAppearance.applyToWindow(this)
 
         val frameLayout = FrameLayout(this).apply {
             id = R.id.main
@@ -147,6 +148,12 @@ class PreferenceActivity : AppCompatActivity(),
                 for (i in 0 until preferenceScreen.preferenceCount)
                     preferenceScreen.getPreference(i).isEnabled = false
             }
+        }
+    }
+
+    class AppearancePreference : PreferenceFragmentCompat() {
+        override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {
+            setPreferencesFromResource(R.xml.pref_appearance, rootKey)
         }
     }
 

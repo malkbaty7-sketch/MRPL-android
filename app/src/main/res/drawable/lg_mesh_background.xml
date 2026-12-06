@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Mesh gradient behind the main screen. Two layered gradients: a diagonal base wash plus a
+  soft radial "glow" that gives the translucent glass surfaces something to pick up.
+  Layers adapt to dark mode through colors_glass.xml (values / values-night).
+-->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:angle="115"
+                android:startColor="@color/lg_bg_top"
+                android:centerColor="@color/lg_bg_middle"
+                android:endColor="@color/lg_bg_bottom"
+                android:type="linear" />
+        </shape>
+    </item>
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:centerX="0.94"
+                android:centerY="0.04"
+                android:gradientRadius="300dp"
+                android:startColor="@color/lg_glow"
+                android:endColor="#00FFFFFF"
+                android:type="radial" />
+        </shape>
+    </item>
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:centerX="0.12"
+                android:centerY="0.85"
+                android:gradientRadius="520dp"
+                android:startColor="@color/lg_glow_violet"
+                android:endColor="#00FFFFFF"
+                android:type="radial" />
+        </shape>
+    </item>
+</layer-list>
